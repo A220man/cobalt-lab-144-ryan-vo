@@ -10,7 +10,7 @@ export-filtering
 
 ### export-filtering — Add filtering to audit export endpoints
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - coverage-ledger export accepts attack_class and status query filters
