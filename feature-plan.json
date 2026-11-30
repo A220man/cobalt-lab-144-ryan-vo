@@ -5,7 +5,7 @@
     {
       "id": "export-filtering",
       "title": "Add filtering to audit export endpoints",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "coverage-ledger export accepts attack_class and status query filters",
         "findings export accepts attack_class, finding_status, and severity query filters",
