@@ -584,3 +584,32 @@ async def test_export_findings_filter(viewer_client: AsyncClient, operator_clien
     data = response.json()
     assert data["total_findings"] == 0
     assert data["findings"] == []
+
+
+@pytest.mark.asyncio
+async def test_export_findings_empty_aggregates(viewer_client: AsyncClient, operator_client: AsyncClient):
+    # Ensure by_* aggregates are empty dicts when no findings match filter.
+    response = await viewer_client.get(
+        "/api/v1/audit/export/findings", params={"severity": "critical"}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["total_findings"] == 0
+    assert data["findings"] == []
+    assert data["by_status"] == {}
+    assert data["by_severity"] == {}
+    assert data["by_attack_class"] == {}
+
+
+@pytest.mark.asyncio
+async def test_export_coverage_ledger_empty_aggregates(viewer_client: AsyncClient, operator_client: AsyncClient):
+    # Ensure by_* aggregates are empty dicts when no units match filter.
+    response = await viewer_client.get(
+        "/api/v1/audit/export/coverage-ledger", params={"attack_class": "nonexistent"}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["total_units"] == 0
+    assert data["units"] == []
+    assert data["by_status"] == {}
+    assert data["by_attack_class"] == {}
