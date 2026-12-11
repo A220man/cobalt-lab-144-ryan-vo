@@ -613,3 +613,48 @@ async def test_export_coverage_ledger_empty_aggregates(viewer_client: AsyncClien
     assert data["units"] == []
     assert data["by_status"] == {}
     assert data["by_attack_class"] == {}
+
+
+@pytest.mark.asyncio
+async def test_export_findings_filter_finding_status(viewer_client: AsyncClient, operator_client: AsyncClient):
+    # Create a coverage unit
+    unit_resp = await operator_client.post(
+        "/api/v1/audit/units",
+        json={"unit_id": "CU-030", "title": "Finding Status Filter Unit", "attack_class": "injection"},
+    )
+    unit_id = unit_resp.json()["id"]
+
+    # Create findings (they default to PLANNED status since FindingCreate
+    # does not include a status field; the model defaults to FindingStatus.PLANNED)
+    for i in range(3):
+        await operator_client.post(
+            "/api/v1/audit/findings",
+            json={
+                "finding_id": f"F-03{i}",
+                "unit_id": unit_id,
+                "title": f"Finding {i}",
+                "description": f"Test finding {i}",
+                "attack_class": "injection",
+                "severity": "high",
+            },
+        )
+
+    # Filter by planned status - all findings should match since they default to PLANNED
+    response = await viewer_client.get(
+        "/api/v1/audit/export/findings", params={"finding_status": "planned"}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["total_findings"] == 3
+    assert len(data["findings"]) == 3
+    assert data["by_status"] == {"planned": 3}
+
+    # Filter by confirmed status - no findings should match
+    response = await viewer_client.get(
+        "/api/v1/audit/export/findings", params={"finding_status": "confirmed"}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["total_findings"] == 0
+    assert data["findings"] == []
+    assert data["by_status"] == {}

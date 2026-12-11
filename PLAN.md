@@ -20,7 +20,7 @@ Acceptance:
 
 Implementation: `backend/app/api/v1/audit.py`
 
-Tests: `backend/tests/test_audit.py::test_export_coverage_ledger_filter`, `backend/tests/test_audit.py::test_export_findings_filter`
+Tests: `backend/tests/test_audit.py::test_export_coverage_ledger_filter`, `backend/tests/test_audit.py::test_export_findings_filter`, `backend/tests/test_audit.py::test_export_findings_filter_finding_status`
 
 ### continue-implementation — Continue implementation and resolve known failures
 

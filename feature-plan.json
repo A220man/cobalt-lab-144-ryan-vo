@@ -17,7 +17,8 @@
       ],
       "tests": [
         "backend/tests/test_audit.py::test_export_coverage_ledger_filter",
-        "backend/tests/test_audit.py::test_export_findings_filter"
+        "backend/tests/test_audit.py::test_export_findings_filter",
+        "backend/tests/test_audit.py::test_export_findings_filter_finding_status"
       ]
     },
     {
